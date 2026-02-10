@@ -4,8 +4,11 @@ from flasgger import Swagger # <--- IMPORTAR
 from config import Config
 from .db import db
 
+from werkzeug.middleware.proxy_fix import ProxyFix
+
 def create_app():
     app = Flask(__name__)
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1) # <--- PARA RENDER
     app.config.from_object(Config)
 
     # Configuración de Swagger para que se vea bonito
