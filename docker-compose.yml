@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  # 1. Tu API de Flask (El Cerebro)
+  web:
+    build: .  # Construye la imagen usando el Dockerfile de aquí
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app  # TRUCAZO: Sincroniza tu carpeta actual con el contenedor (Hot Reload)
+    environment:
+      - FLASK_APP=run.py
+      - FLASK_ENV=development
+    depends_on:
+      - db  # Espera a que la base de datos arranque primero
+
+  # 2. La Base de Datos (La Memoria)
+  db:
+    image: postgres:15-alpine  # Usamos una versión ligera de Postgres
+    restart: always
+    environment:
+      POSTGRES_USER: usuario_chulquero
+      POSTGRES_PASSWORD: password_secreto
+      POSTGRES_DB: chulquero_db
+    # ports:
+    #   - "5454:5432"  # Para que puedas ver la BD desde tu Windows (DBeaver)
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Para que los datos no se borren al apagar
+
+# Definimos el volumen persistente
+volumes:
+  postgres_data:
