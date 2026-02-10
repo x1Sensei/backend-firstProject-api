@@ -3,12 +3,16 @@ from flask_jwt_extended import JWTManager
 from flasgger import Swagger # <--- IMPORTAR
 from config import Config
 from .db import db
+from flask_cors import CORS
 
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 def create_app():
     app = Flask(__name__)
     app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1) # <--- PARA RENDER
+
+    CORS(app) # <--- PARA PERMITIR PETICIONES DESDE EL FRONTEND
+
     app.config.from_object(Config)
 
     # Configuración de Swagger para que se vea bonito
